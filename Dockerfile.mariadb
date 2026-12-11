@@ -1,0 +1,3 @@
+FROM mariadb:11
+
+COPY db/sakila25_mariadb.sql /docker-entrypoint-initdb.d/01-sakila25.sql

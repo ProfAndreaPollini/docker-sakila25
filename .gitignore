@@ -1,0 +1,8 @@
+# File docente con soluzioni (rimuovi questa riga se vuoi pubblicarlo)
+ESERCIZI.md
+
+# File locali / temporanei
+.env
+.DS_Store
+Thumbs.db
+*.log

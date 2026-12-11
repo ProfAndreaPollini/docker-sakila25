@@ -1,0 +1,23 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: Dockerfile.mariadb
+    container_name: sakila25-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password
+      MARIADB_DATABASE: sakila25
+      MARIADB_USER: sakila
+      MARIADB_PASSWORD: sakila_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - sakila25_mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u root -p$$MARIADB_ROOT_PASSWORD || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  sakila25_mariadb_data:
